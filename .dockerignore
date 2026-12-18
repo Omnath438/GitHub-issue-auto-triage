@@ -1,9 +1,1 @@
-.git
-__pycache__
-*.pyc
-.venv
-instance
-.env
-model.joblib
-.pytest_cache
-*.zip
+
