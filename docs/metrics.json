@@ -1,0 +1,5 @@
+{
+  "test_issues": 1500,
+  "shared_model_macro_f1": 0.785,
+  "per_repo_macro_f1": 0.772
+}

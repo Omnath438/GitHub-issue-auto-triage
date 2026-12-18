@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Issue Triage{% endblock %}
+{% block body %}
+<header class="top">
+  <div class="brand">◆ Issue Triage</div>
+  <nav aria-label="Main">
+    <button class="btn ghost" id="open-help" type="button">Help <kbd>?</kbd></button>
+    <a class="btn ghost" href="/guide">Guide</a>
+    <span class="who">{{ user.name }}</span>
+    <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button class="btn ghost" type="submit">Sign out</button></form>
+  </nav>
+</header>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="layout" id="main">
+  <aside class="side" aria-label="Repositories">
+    <h2>Repositories</h2>
+    <ul id="repos" class="repolist"></ul>
+    <form id="add-repo" class="stack">
+      <label class="sr" for="repo-name">Repository to add</label>
+      <input id="repo-name" placeholder="owner/name, e.g. pallets/flask" autocomplete="off">
+      <button class="btn primary" type="submit">Add repository</button>
+    </form>
+    <button class="btn" id="add-sample" type="button">Try with real sample issues</button>
+    <hr>
+    <h2>GitHub</h2>
+    <div id="gh"></div>
+  </aside>
+  <section class="main" aria-label="Issues">
+    <div id="welcome" class="card hidden"></div>
+    <div id="repo-head"></div>
+    <div id="summary" class="summary"></div>
+    <div id="list" class="list" role="list"></div>
+  </section>
+  <aside class="detail" id="detail" aria-label="Issue detail" tabindex="-1"></aside>
+</div>
+<dialog id="help"><h2>Keyboard shortcuts</h2>
+  <dl class="keys">
+    <dt><kbd>j</kbd> / <kbd>k</kbd></dt><dd>Next / previous issue</dd>
+    <dt><kbd>Enter</kbd></dt><dd>Open the selected issue</dd>
+    <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></dt><dd>Set urgency: Fix now, This week, Plan it, Whenever</dd>
+    <dt><kbd>b</kbd> <kbd>f</kbd> <kbd>q</kbd> <kbd>o</kbd></dt><dd>Set type: bug, feature, question, documentation</dd>
+    <dt><kbd>a</kbd></dt><dd>Put the labels on GitHub</dd>
+    <dt><kbd>d</kbd></dt><dd>Mark done (hide from the list)</dd>
+    <dt><kbd>/</kbd></dt><dd>Search</dd>
+    <dt><kbd>?</kbd></dt><dd>This help</dd>
+  </dl>
+  <p><small>Shortcuts are off while you type in a box.</small></p>
+  <button class="btn primary" id="close-help" type="button">Close</button>
+</dialog>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+{% endblock %}

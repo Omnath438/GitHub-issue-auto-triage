@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Guide · Issue Triage{% endblock %}
+{% block body %}
+<main id="main" class="doc">
+  <div class="brand">◆ Issue Triage</div>
+  <h1>How to use it</h1>
+  <p class="lead">Five minutes from sign-up to your first automatically sorted issue.</p>
+
+  <h2>1. Create an account</h2>
+  <p>Use email and password, or <b>Continue with GitHub</b> if your host turned it on.</p>
+
+  <h2>2. Try it with no setup</h2>
+  <p>Click <b>Try with real sample issues</b>. You get 40 real public issues, already sorted. Nothing is written to GitHub.</p>
+
+  <h2 id="3-connect-github">3. Connect GitHub</h2>
+  <p>In the dashboard, open <b>GitHub</b> in the left column and paste a token. To make one:</p>
+  <ol>
+    <li>On GitHub open <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+    <li>Under <b>Repository access</b> pick the repositories you want sorted.</li>
+    <li>Under <b>Repository permissions</b> set <b>Issues: Read and write</b>. Add <b>Webhooks: Read and write</b> for instant updates (optional).</li>
+    <li>Copy the token and paste it into the dashboard. It is stored encrypted and never shown again.</li>
+  </ol>
+  <p>For public repositories you do not own you can add them without a token, to read only. GitHub limits that to 60 requests an hour.</p>
+
+  <h2>4. Add a repository</h2>
+  <p>Type <code>owner/name</code> and press <b>Add repository</b>. Open issues appear sorted by urgency.</p>
+
+  <h2>5. Make it automatic</h2>
+  <p>Switch on <b>Label new issues on GitHub</b>. From then on, each new issue gets labels such as <code>bug</code> and <code>urgency: fix now</code>.
+  Switch on <b>Also leave a comment</b> and the bot explains its reasons and asks the reporter for missing details.
+  Issues that already existed are never touched unless you press <b>Put labels on GitHub</b> yourself.</p>
+  <p>New issues arrive within seconds when the site has a public https address (a webhook), otherwise within a couple of minutes (a timer).</p>
+
+  <h2>What the urgency levels mean</h2>
+  <table class="plain">
+    <tr><th>Level</th><th>Meaning</th><th>Respond</th></tr>
+    <tr><td><span class="pill now">Fix now</span></td><td>Security risk, data loss, or a crash for users</td><td>Today</td></tr>
+    <tr><td><span class="pill week">This week</span></td><td>Serious bug, or something that used to work</td><td>Within 7 days</td></tr>
+    <tr><td><span class="pill plan">Plan it</span></td><td>Ordinary bug, or a popular request</td><td>This month</td></tr>
+    <tr><td><span class="pill later">Whenever</span></td><td>Questions, small requests, documentation</td><td>No deadline</td></tr>
+  </table>
+  <p>Open any issue to see the score out of 100 and every reason that added points. You can always override it.</p>
+
+  <h2>Fixing mistakes teaches it</h2>
+  <p>Changing an issue's type to bug, feature or question trains your own copy of the model. It only affects your account.</p>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li>The type model scores about 0.78 macro-F1 on real held-out issues. Urgency is rule-based and is not benchmarked.</li>
+    <li>The bot only adds labels and comments. It never closes or edits an issue.</li>
+    <li>English only.</li>
+  </ul>
+  <p><a class="btn primary" href="/">Go to the dashboard</a></p>
+</main>
+{% endblock %}

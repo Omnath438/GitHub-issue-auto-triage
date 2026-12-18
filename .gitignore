@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+model.joblib
+.pytest_cache/
+instance/
+.env
+*.zip

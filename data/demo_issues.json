@@ -1,0 +1,11 @@
+[
+ {"number":101,"title":"App crashes on startup after upgrading to 2.4.0","body":"Since upgrading from 2.3.1 the app crashes immediately with a segmentation fault. It worked fine in 2.3.1.\n\nSteps to reproduce:\n1. pip install --upgrade\n2. run `app start`\n\nExpected: server starts. Actual: segfault.\nOS: Ubuntu 24.04"},
+ {"number":102,"title":"Security: API token exposed in debug logs","body":"When debug logging is on, the full API token is printed in plain text. This is a security vulnerability for anyone who shares logs. Version 2.4.0 on Linux. Steps to reproduce: set LOG_LEVEL=debug and make any request. Expected the token to be masked."},
+ {"number":103,"title":"Add dark mode to the settings page","body":"It would be great if the settings page supported a dark theme that follows the system preference. I'm happy to contribute a PR if the maintainers like the idea."},
+ {"number":104,"title":"How do I configure a custom database URL?","body":"I'm trying to point the app at my own Postgres instance but I can't tell which environment variable to set. Is there an example somewhere?"},
+ {"number":105,"title":"Typo in README installation section","body":"The install command in the README says `pip instal` instead of `pip install`."},
+ {"number":106,"title":"Segfault on start since 2.4.0","body":"After upgrading to 2.4.0 the app crashes on startup with a segmentation fault. 2.3.1 was fine."},
+ {"number":107,"title":"it doesn't work","body":"broken please fix"},
+ {"number":108,"title":"Export to CSV overwrites my existing files without warning","body":"Exporting a report silently overwrites the file with the same name and I lost all my data from last week. Version 2.4.0, Windows 11. Steps: export twice to the same folder. Expected a confirmation prompt."},
+ {"number":109,"title":"Support exporting reports as PDF","body":"Please add PDF export next to CSV. Our finance team needs printable reports."}
+]
